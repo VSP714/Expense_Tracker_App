@@ -92,7 +92,7 @@ class _ExpensesHomePageState extends State<ExpensesHomePage> {
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 16,
-                    color: Color.fromARGB(255, 83, 82, 82),
+                    
                   ),
                 ),
               ),

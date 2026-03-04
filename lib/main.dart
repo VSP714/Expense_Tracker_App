@@ -31,7 +31,7 @@ class ExpenseTrackerApp extends StatelessWidget {
 final ThemeData _lightTheme = ThemeData(
   fontFamily: 'Inter',
   colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color.fromARGB(255, 255, 115, 0),
+    seedColor: const Color.fromARGB(255, 255, 98, 0),
     brightness: Brightness.light,
   ),
   useMaterial3: true,
@@ -41,7 +41,7 @@ final ThemeData _lightTheme = ThemeData(
 final ThemeData _darkTheme = ThemeData(
   fontFamily: 'Inter',
   colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color.fromARGB(255, 255, 115, 0),
+    seedColor: const Color.fromARGB(255, 255, 98, 0),
     brightness: Brightness.dark,
   ),
   useMaterial3: true,

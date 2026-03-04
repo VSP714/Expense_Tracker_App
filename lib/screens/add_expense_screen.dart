@@ -168,7 +168,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
               // Save button
               FilledButton.icon(
                 onPressed: _save,
-                icon: const Icon(Icons.save),
+                icon: const Icon(Icons.save_outlined),
                 label: const Text('Save Expense'),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
