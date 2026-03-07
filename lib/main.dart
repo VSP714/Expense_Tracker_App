@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
-import 'theme/theme_provider.dart';
+import 'theme/theme_mode.dart';
 
 void main() {
   runApp(const ExpenseTrackerApp());
