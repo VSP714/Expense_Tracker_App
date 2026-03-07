@@ -3,8 +3,24 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../models/expense.dart';
 
+
+class EditResult {
+  final Expense expense;
+  final int index;
+  const EditResult({required this.expense, required this.index});
+}
+
+
 class AddExpensePage extends StatefulWidget {
-  const AddExpensePage({super.key});
+  final Expense? existingExpense; // prefill data when editing
+  final int? editIndex;           // index of the item being edited
+
+  const AddExpensePage({
+    super.key,
+    this.existingExpense, // null → Add mode
+    this.editIndex,       // null → Add mode
+  });
+
 
   @override
   State<AddExpensePage> createState() => _AddExpensePageState();
@@ -29,6 +45,20 @@ class _AddExpensePageState extends State<AddExpensePage> {
 
   final _dateFormat = DateFormat('MMM d, yyyy');
 
+ 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.existingExpense != null) {
+      final e = widget.existingExpense!;
+      _titleController.text = e.title;
+      _amountController.text = e.amount.toStringAsFixed(2);
+      _selectedPaymentMethod = e.paymentMethod;
+      _selectedDate = e.date;
+    }
+  }
+
+
   Future<void> _pickDate() async {
     final now = DateTime.now();
     final picked = await showDatePicker(
@@ -52,7 +82,13 @@ class _AddExpensePageState extends State<AddExpensePage> {
       date: _selectedDate,
     );
 
-    Navigator.pop(context, expense);
+  
+    if (widget.editIndex != null) {
+      Navigator.pop(context, EditResult(expense: expense, index: widget.editIndex!));
+    } else {
+      Navigator.pop(context, expense);
+    }
+
   }
 
   @override
@@ -66,9 +102,12 @@ class _AddExpensePageState extends State<AddExpensePage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
+    final isEditMode = widget.existingExpense != null;
+
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add Expense'),
+        title: Text(isEditMode ? 'Edit Expense' : 'Add Expense'),
         backgroundColor: colorScheme.inversePrimary,
       ),
       body: SingleChildScrollView(
@@ -126,7 +165,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
 
               // Payment Method
               DropdownButtonFormField<String>(
-                value: _selectedPaymentMethod,
+                initialValue: _selectedPaymentMethod,
                 decoration: const InputDecoration(
                   labelText: 'Payment method',
                   prefixIcon: Icon(Icons.payment),
@@ -169,7 +208,7 @@ class _AddExpensePageState extends State<AddExpensePage> {
               FilledButton.icon(
                 onPressed: _save,
                 icon: const Icon(Icons.save_outlined),
-                label: const Text('Save Expense'),
+                label: Text(isEditMode ? 'Update Expense' : 'Save Expense'),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),

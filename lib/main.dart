@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
+import 'theme/theme_provider.dart';
 
 void main() {
   runApp(const ExpenseTrackerApp());
@@ -18,31 +19,11 @@ class ExpenseTrackerApp extends StatelessWidget {
       builder: (context, isDark, child) {
         return MaterialApp(
           title: 'Expense Tracker',
-          theme: isDark ? _darkTheme : _lightTheme,
+          theme: isDark ? darkTheme : lightTheme, // ← use isDark to pick theme
           debugShowCheckedModeBanner: false,
-          home: ExpensesHomePage(themeNotifier: themeNotifier), // Pass notifier
+          home: ExpensesHomePage(themeNotifier: themeNotifier),
         );
       },
     );
   }
 }
-
-// Light theme based on seed color
-final ThemeData _lightTheme = ThemeData(
-  fontFamily: 'Inter',
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color.fromARGB(255, 255, 98, 0),
-    brightness: Brightness.light,
-  ),
-  useMaterial3: true,
-);
-
-// Dark theme derived from the same seed
-final ThemeData _darkTheme = ThemeData(
-  fontFamily: 'Inter',
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: const Color.fromARGB(255, 255, 98, 0),
-    brightness: Brightness.dark,
-  ),
-  useMaterial3: true,
-);

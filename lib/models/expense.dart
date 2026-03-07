@@ -10,4 +10,17 @@ class Expense {
     required this.paymentMethod,
     required this.date,
   });
+    Expense copyWith({
+    String? title,
+    double? amount,
+    String? paymentMethod,
+    DateTime? date,
+  }) {
+    return Expense(
+      title: title ?? this.title,
+      amount: amount ?? this.amount,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      date: date ?? this.date,
+    );
+  }
 }

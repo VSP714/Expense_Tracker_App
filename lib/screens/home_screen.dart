@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../models/expense.dart';
-import 'add_expense_screen.dart'; // for navigation
-
-
+import 'add_expense_screen.dart'; 
 
 class ExpensesHomePage extends StatefulWidget {
   final ValueNotifier<bool> themeNotifier;
@@ -55,6 +53,30 @@ class _ExpensesHomePageState extends State<ExpensesHomePage> {
     }
   }
 
+  Future<void> _openEditExpensePage(int index) async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AddExpensePage(
+          existingExpense: _expenses[index],
+          editIndex: index,
+        ),
+      ),
+    );
+
+
+    if (result is EditResult && mounted) {
+      setState(() => _expenses[result.index] = result.expense);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Updated: ${result.expense.title}'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
+
   double get _total => _expenses.fold(0.0, (sum, e) => sum + e.amount);
 
   @override
@@ -65,18 +87,22 @@ class _ExpensesHomePageState extends State<ExpensesHomePage> {
       appBar: AppBar(
         title: const Text('Expense Tracker'),
         backgroundColor: colorScheme.inversePrimary,
-        // Add a trailing switch (scaled down)
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: Transform.scale(
-              scale: 0.7, // Makes the switch smaller
-              child: Switch(
-                value: widget.themeNotifier.value,
-                onChanged: (value) {
-                  widget.themeNotifier.value = value; // Toggle theme
+              scale: 0.7,
+              child: ValueListenableBuilder<bool>(
+                valueListenable: widget.themeNotifier,
+                builder: (context, isDark, _) {
+                  return Switch(
+                    value: isDark,
+                    onChanged: (value) {
+                      widget.themeNotifier.value = value;
+                    },
+                    activeThumbColor: colorScheme.primary,
+                  );
                 },
-                activeThumbColor: colorScheme.primary,
               ),
             ),
           ),
@@ -92,7 +118,6 @@ class _ExpensesHomePageState extends State<ExpensesHomePage> {
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontSize: 16,
-                    
                   ),
                 ),
               ),
@@ -169,6 +194,8 @@ class _ExpensesHomePageState extends State<ExpensesHomePage> {
                             color: colorScheme.primary,
                           ),
                         ),
+                        onTap: () => _openEditExpensePage(index),
+
                       );
                     },
                   ),
